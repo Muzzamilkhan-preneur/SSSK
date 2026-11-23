@@ -115,7 +115,6 @@ export const api = {
   contractors: () => get<Contractor[]>("/api/contractors"),
 
   stats: () => get<Stats>("/api/stats"),
-
 };
 
 export const qk = {
