@@ -1,4 +1,4 @@
-# Saaf Sarak
+# Saaf Sarak (SSSK)
 
 Saaf Sarak (SSSK) is a civic-reporting app for documenting road damage and
 tracking reports through review and repair. It includes a citizen app, a
@@ -21,43 +21,31 @@ Firestore, Supabase Storage, and OpenAI's API.
 - Supabase project with a private Storage bucket.
 - OpenAI API key for AI-powered image analysis.
 
-## Configure the backend
+## Configuration
 
-1. Copy `backend/.env.example` to `backend/.env`.
-2. Set `FIREBASE_SERVICE_ACCOUNT_FILE` to the path of a Firebase service
-   account JSON file. Alternatively, set `FIREBASE_SERVICE_ACCOUNT_JSON` to
-   the complete service-account JSON on one line.
-3. Set `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, and
-   `SUPABASE_STORAGE_BUCKET` for the private bucket.
-4. Set `OPENAI_API_KEY` for AI image analysis. The optional `OPENAI_MODEL`
-   defaults to `gpt-4o-mini`.
+Copy `.env.example` to `.env` and fill in:
 
-Keep all secret values in local environment files or your hosting provider's
-secret manager. Never commit service-account files, API keys, or `.env` files.
-The checked-in environment examples contain placeholders only.
+- `FIREBASE_SERVICE_ACCOUNT_FILE` or `FIREBASE_SERVICE_ACCOUNT_JSON`
+- `SUPABASE_URL`
+- `SUPABASE_SERVICE_ROLE_KEY`
+- `SUPABASE_STORAGE_BUCKET`
+- `OPENAI_API_KEY`
+
+`OPENAI_MODEL` defaults to `gpt-4o-mini`. `DEMO_SEED=true` adds example reports
+and contractors. The frontend defaults to `http://localhost:8001`.
+
+Keep `.env` and Firebase credential files out of source control. Never place
+private service keys in `EXPO_PUBLIC_*` variables.
 
 ## Run locally
 
-In PowerShell, create and activate a backend virtual environment, then install
-its dependencies:
+1. Open `.env.example`, copy it to `.env`, and fill in the API keys and service
+   credentials.
+2. Run `.\setup.ps1`.
+3. Run `.\start.ps1`.
 
-```powershell
-cd backend
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-Copy-Item .env.example .env
-python -m uvicorn server:app --reload --host 0.0.0.0 --port 8001
-```
-
-In a second terminal, configure and start the frontend:
-
-```powershell
-cd frontend
-Copy-Item .env.example .env
-yarn install
-yarn web
-```
+The setup script creates the virtual environment and installs frontend and
+backend dependencies. The start script opens the API and Expo web app.
 
 Set `EXPO_PUBLIC_BACKEND_URL` in `frontend/.env` to `http://localhost:8001`
 for a web preview on the same computer. For Expo Go on a phone, use the

@@ -1,11 +1,8 @@
 import { uploadForm, type LocalFile } from "@/src/utils/upload";
 import type { AiAnalysis, Contractor, CreateReportResult, Report, SelfieResult, Stats } from "@/src/types";
 
-const BASE_URL = process.env.EXPO_PUBLIC_BACKEND_URL;
-
-if (!BASE_URL) {
-  throw new Error("EXPO_PUBLIC_BACKEND_URL is not set");
-}
+const BASE_URL =
+  process.env.EXPO_PUBLIC_BACKEND_URL?.replace(/\/$/, "") || "http://localhost:8001";
 
 export const fileUrl = (path: string) => `${BASE_URL}/api/files/${path}`;
 

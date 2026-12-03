@@ -21,6 +21,8 @@ from starlette.concurrency import run_in_threadpool
 from starlette.middleware.cors import CORSMiddleware
 
 ROOT_DIR = Path(__file__).parent
+PROJECT_ROOT = ROOT_DIR.parent
+load_dotenv(PROJECT_ROOT / ".env")
 load_dotenv(ROOT_DIR / ".env")
 
 from decisions import (
@@ -1305,14 +1307,19 @@ async def get_stats():
 
 
 app.include_router(api_router)
+cors_origins = [
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    "http://localhost:8081",
+    "http://127.0.0.1:8081",
+]
+extra_cors_origin = os.environ.get("CORS_ORIGIN", "").strip()
+if extra_cors_origin:
+    cors_origins.append(extra_cors_origin.rstrip("/"))
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=False,
-    allow_origins=[
-        "http://localhost:3000",
-        "http://127.0.0.1:3000",
-        "https://sssk-q4p9.onrender.com",
-    ],
+    allow_origins=cors_origins,
     allow_methods=["*"],
     allow_headers=["*"],
 )
